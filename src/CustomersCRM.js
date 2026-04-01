@@ -11,7 +11,8 @@ function CustomersCRM({ salonId, sessionToken }) {
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-
+const [showImportModal, setShowImportModal] = useState(false);
+const [csvFile, setCsvFile] = useState(null);
   // Fetch all customers for the salon
   const fetchCustomers = async () => {
     try {
@@ -130,7 +131,64 @@ setCustomers(Object.values(customerMap));
     
     return { totalBookings, completedBookings, upcomingBookings };
   };
+  const downloadTemplate = () => {
+  const csv = `name,phone,customer_since,service,date,time,status
+Saha,9342523162,2024-01-01,facial,2026-04-01,11:30,completed`;
 
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = window.URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'crm_template.csv';
+  a.click();
+};
+
+const handleImport = async () => {
+  // ✅ 1. Check file selected
+  if (!csvFile) {
+    alert("Please select a file");
+    return;
+  }
+
+  // ✅ 2. File size validation (PUT HERE)
+  if (csvFile.size > 5 * 1024 * 1024) {
+    alert("File too large (Max 5MB)");
+    return;
+  }
+
+  // ✅ 3. Create form data
+  const formData = new FormData();
+  formData.append("file", csvFile);
+
+  try {
+    const res = await axios.post(
+      `${API_BASE_URL}/auth/customers/upload`,
+      formData,
+      {
+        headers: {
+          Authorization: `Bearer ${sessionToken}`,
+          "Content-Type": "multipart/form-data"
+        }
+      }
+    );
+
+    alert("✅ Import successful");
+
+    // ✅ Reset file after upload (important)
+    setCsvFile(null);
+
+    // ✅ Close modal
+    setShowImportModal(false);
+
+    // ✅ Refresh CRM
+    fetchCustomers();
+
+  } catch (err) {
+  console.error("FULL ERROR:", err.response?.data || err);
+  alert(err.response?.data?.error || "Import failed");
+}
+};
   if (loading) {
     return (
       <div className="customers-crm">
@@ -146,6 +204,9 @@ setCustomers(Object.values(customerMap));
       <div className="crm-header">
         <h2>Customer Relationship Management</h2>
         <div className="crm-actions">
+          <button onClick={() => setShowImportModal(true)} className="import-btn">
+  📥 Import Customers
+</button>
           <div className="search-box">
             <input
               type="text"
@@ -165,6 +226,44 @@ setCustomers(Object.values(customerMap));
       <div className="crm-content">
         <div className="customers-list">
           <h3>Customers ({filteredCustomers.length})</h3>
+          {showImportModal && (
+  <div className="modal-overlay">
+    <div className="modal-box">
+
+      <div className="modal-header">
+        <h3>Import Leads from CSV</h3>
+        <button onClick={() => setShowImportModal(false)}>✖</button>
+      </div>
+
+      <p>Upload a CSV file to bulk-add new leads.</p>
+
+      <div className="upload-box">
+        <input
+          type="file"
+          accept=".csv"
+          onChange={(e) => setCsvFile(e.target.files[0])}
+        />
+        <p>Click to upload or drag and drop</p>
+        <small>CSV (max. 5MB)</small>
+      </div>
+
+      <button onClick={downloadTemplate} className="template-btn">
+        📄 Download CSV Template
+      </button>
+
+      <div className="modal-actions">
+        <button onClick={() => setShowImportModal(false)}>
+          Cancel
+        </button>
+
+        <button onClick={handleImport} className="import-btn">
+          Import Leads
+        </button>
+      </div>
+
+    </div>
+  </div>
+)}
           <div className="customers-grid">
             {filteredCustomers.map(customer => {
               const stats = getCustomerBookingStats(customer.phonenumber);
