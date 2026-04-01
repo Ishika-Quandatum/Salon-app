@@ -1,0 +1,370 @@
+.subscription-payments-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.subscription-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.subscription-header h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Current Subscription */
+.current-subscription-section {
+  margin-bottom: 40px;
+}
+
+.current-plan-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: between;
+  align-items: center;
+}
+
+.plan-info h4 {
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.plan-price {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #007bff;
+  margin-bottom: 8px;
+}
+
+.plan-status .status-active {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.plan-status .status-expired {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.plan-status .status-cancelled {
+  color: #6c757d;
+  font-weight: bold;
+}
+
+.plan-expiry {
+  color: #666;
+  font-size: 0.9em;
+}
+
+.plan-actions {
+  margin-left: auto;
+}
+
+/* Available Plans */
+.available-plans-section {
+  margin-bottom: 40px;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.plan-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+}
+
+.plan-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.plan-header h4 {
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.plan-header .plan-price {
+  font-size: 2em;
+  font-weight: bold;
+  color: #007bff;
+  margin-bottom: 8px;
+}
+
+.plan-header .plan-price span {
+  font-size: 0.6em;
+  color: #666;
+}
+
+.plan-header .plan-description {
+  color: #666;
+  font-size: 0.9em;
+}
+
+.plan-features {
+  margin-bottom: 24px;
+}
+
+.plan-features ul {
+  list-style: none;
+  padding: 0;
+}
+
+.plan-features li {
+  padding: 8px 0;
+  color: #555;
+  border-bottom: 1px solid #eee;
+}
+
+.plan-features li:last-child {
+  border-bottom: none;
+}
+
+/* Payment History */
+.payment-history-section {
+  margin-bottom: 40px;
+}
+
+.payments-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.payments-table th,
+.payments-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.payments-table th {
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+}
+
+.payment-id {
+  font-family: monospace;
+  font-size: 0.9em;
+  color: #666;
+}
+
+/* Buttons */
+.btn-primary {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+}
+
+.btn-primary:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-danger:hover {
+  background: #c82333;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-secondary:hover {
+  background: #545b62;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+}
+
+.modal-body {
+  margin-bottom: 24px;
+}
+
+.plan-summary {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.plan-summary .price {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #007bff;
+}
+
+.payment-details {
+  margin-bottom: 24px;
+}
+
+.payment-details .note {
+  background: #fff3cd;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 4px solid #ffc107;
+  margin-top: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+/* Status badges */
+.status-active {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: #ffc107;
+  font-weight: bold;
+}
+
+.status-failed {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.status-expired {
+  color: #6c757d;
+  font-weight: bold;
+}
+
+/* Loading and error states */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 12px 0;
+  border-left: 4px solid #dc3545;
+}
+
+.no-subscription,
+.no-payments {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #dee2e6;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .current-plan-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .plan-actions {
+    margin-left: 0;
+    margin-top: 20px;
+  }
+  
+  .payments-table {
+    font-size: 0.9em;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+}
